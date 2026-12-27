@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Montserrat:wght@600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Golos Text', Arial, sans-serif;
+  --font-editorial: 'Montserrat', 'Golos Text', Arial, sans-serif;
+  --color-paper: #fcf3f4;
+  --color-surface: #fffafb;
+  --color-line: #ecd4d8;
+  --color-ink: #2c151a;
+  --color-muted: #64464b;
+  --color-rust: #b21d3a;
+  --color-crimson: #89132c;
+  --color-blush: #f9e3e7;
+  --color-blush-hover: #f4d2da;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :where(button:not(:disabled), select) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
